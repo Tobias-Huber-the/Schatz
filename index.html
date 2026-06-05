@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schatz Açaí - Café | Açaí & Café en Encarnación</title>
+  <meta name="description" content="Schatz Açaí - Café en Encarnación. Açaí bowls, smoothies y café de especialidad. Hacé tu pedido por WhatsApp y disfrutá algo fresco y delicioso." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Schatz Açaí - Café | Açaí & Café en Encarnación" />
+  <meta property="og:description" content="Açaí bowls, smoothies y café de especialidad. Hacé tu pedido por WhatsApp." />
+  <meta property="og:image" content="https://schatz-acai-cafe.com/og-image.jpg" />
+  <meta property="og:locale" content="es_PY" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a855f7',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#4c1d95',
+              900: '#2e1065',
+            },
+            dark: '#0b0b0f',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Poppins"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 18px 45px rgba(15, 23, 42, 0.18)',
+            card: '0 10px 30px rgba(15, 23, 42, 0.10)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(1000px 600px at 15% 10%, rgba(168, 85, 247, 0.22), transparent 60%),
+        radial-gradient(900px 500px at 85% 18%, rgba(59, 130, 246, 0.14), transparent 60%),
+        radial-gradient(900px 700px at 50% 95%, rgba(217, 70, 239, 0.10), transparent 60%),
+        linear-gradient(180deg, #05060c 0%, #000 100%);
+    }
+
+    .glass {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(24, 24, 40, 0.96));
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-overlay {
+      background: radial-gradient(circle at top left, rgba(168, 85, 247, 0.4), transparent 46%),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.35), transparent 52%);
+    }
+
+    .texture {
+      position: relative;
+    }
+    .texture:before {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    .premium-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+      backdrop-filter: blur(14px);
+    }
+
+    .pill {
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .whatsapp-floating {
+      box-shadow: 0 18px 35px rgba(22, 163, 74, 0.55);
+    }
+
+    /* HERO: overlay extra para contraste (sin cambiar contenido) */
+    .hero-dark:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.35) 35%, rgba(0,0,0,0.55));
+    }
+
+    /* Menú: mejoras visuales sin tocar contenido */
+    #menu article {
+      border-radius: 1.75rem;
+      border-color: rgba(255,255,255,0.10) !important;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)) !important;
+      box-shadow: 0 16px 44px rgba(0,0,0,0.35);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+    }
+    #menu article:hover {
+        transform: translateY(-4px) scale(1.02);
+      border-color: rgba(255,255,255,0.18) !important;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.45);
+    }
+
+    /* Destacar precios: solo estilo */
+    #menu ul li span:last-child,
+    #menu article > p.text-lg,
+    #menu article p.text-lg,
+    #menu article p.text-sm.font-semibold.text-white.whitespace-nowrap {
+      font-variant-numeric: tabular-nums;
+    }
+    #menu ul li span:last-child {
+      color: rgba(255,255,255,0.98);
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding-bottom: 6rem;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-50 antialiased">
+
+  <!-- NAV -->
+  <header class="fixed inset-x-0 top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mt-4 mb-3 rounded-2xl border border-white/5 bg-black/40 backdrop-blur-lg">
+        <div class="flex items-center justify-between px-4 py-3 sm:px-6">
+          <div class="flex items-center gap-2">
+            <div class="h-8 w-8 rounded-xl bg-black/30 border border-white/10 overflow-hidden flex items-center justify-center">
+              <img src="assets/logo.png" alt="Logo Schatz" class="h-full w-full object-contain p-1" onerror="this.style.display='none'">
+            </div>
+            <div>
+              <p class="font-display text-sm font-semibold tracking-wide uppercase text-white">
+                Schatz Açaí - Café
+              </p>
+              <p class="text-[11px] text-slate-300/80">
+                Encarnación, PY
+              </p>
+            </div>
+          </div>
+
+          <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-200/80">
+            <a href="#menu" class="hover:text-white transition-colors">Menú</a>
+            <a href="#beneficios" class="hover:text-white transition-colors">Por qué elegirnos</a>
+            <a href="#testimonios" class="hover:text-white transition-colors">Testimonios</a>
+            <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
+          </nav>
+
+          <a
+            href="https://wa.me/595981370008?text=Hola%20Schatz%2C%20quiero%20hacer%20un%20pedido%20de%20a%C3%A7a%C3%AD%20por%20favor.%20%F0%9F%8D%8C%F0%9F%8D%8A"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-1.5 text-xs font-semibold text-white shadow-soft hover:bg-emerald-400 transition-colors"
+          >
+            <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/10">
+              ✔
+            </span>
+            Pedir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (premium, sin depender de fotos) -->
+  <section class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden texture hero-dark" id="inicio">
+    <div class="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-primary-500/20 blur-3xl"></div>
+    <div class="absolute -top-20 -right-32 h-[28rem] w-[28rem] rounded-full bg-fuchsia-500/15 blur-3xl"></div>
+    <div class="absolute -bottom-40 left-1/2 -translate-x-1/2 h-[34rem] w-[34rem] rounded-full bg-blue-500/10 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1.2fr),minmax(0,1fr)] items-center">
+        <!-- Copy -->
+        <div data-aos="fade-right" class="space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium text-slate-100 pill">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Abierto hoy · Pedidos por WhatsApp
+          </div>
+
+          <!-- Urgencia / confianza (sin tocar datos reales) -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px]" data-aos="fade-right" data-aos-delay="30">
+            <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 pill text-slate-100">
+              🟢 <span>Abierto hoy</span>
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 pill text-slate-100">
+              🚚 <span>Delivery disponible</span>
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight text-white">
+            Açaí y café listos para
+            <span class="bg-gradient-to-r from-primary-300 via-primary-400 to-fuchsia-400 bg-clip-text text-transparent">
+              hacer tu día más fresco.
+            </span>
+          </h1>
+
+          <p class="max-w-xl text-base sm:text-lg text-slate-100/90">
+            En Schatz Açaí - Café preparamos bowls de açaí, smoothies y café de especialidad
+            listos para llevar. Hacé tu pedido por WhatsApp y solo pasá a retirar.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="https://wa.me/595981370008?text=Hola%20Schatz%2C%20quiero%20ver%20el%20men%C3%BA%20y%20hacer%20un%20pedido.%20%F0%9F%8D%8E"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-soft hover:bg-emerald-400 transition-colors hover:-translate-y-0.5 active:translate-y-0"
+              style="box-shadow: 0 16px 40px rgba(16,185,129,0.35), 0 10px 25px rgba(0,0,0,0.25);"
+            >
+              <span>👉 Pedir por WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})"
+              class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-4 py-2 text-xs font-medium text-slate-100 hover:bg-white/5 transition-colors"
+            >
+              Ver menú completo
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-4 text-[11px] text-slate-100/80">
+            <div class="flex items-center gap-2">
+              <span class="h-5 w-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-300 text-xs">
+                ✓
+              </span>
+              Sin mínimo de pedido
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="h-5 w-5 rounded-full bg-primary-500/20 flex items-center justify-center text-primary-200 text-xs">
+                ⏱
+              </span>
+              Listo en pocos minutos
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta visual premium (sin fotos) -->
+        <div data-aos="fade-left" class="relative">
+          <div class="relative mx-auto max-w-xs sm:max-w-sm rounded-3xl overflow-hidden premium-card">
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-2xl bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center">
+                    <img src="assets/logo.png" alt="Schatz" class="h-full w-full object-contain p-1.5" onerror="this.style.display='none'">
+                  </div>
+                  <div>
+                    <p class="text-[11px] text-slate-300/90 uppercase tracking-wide">Best Seller</p>
+                    <p class="text-white font-semibold">Açaí (400gr)</p>
+                  </div>
+                </div>
+                <span class="rounded-full bg-emerald-500/90 px-3 py-1 font-semibold text-[11px] text-white">
+                  26.000 GS
+                </span>
+              </div>
+
+              <div class="mt-6 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                  <p class="text-[11px] text-slate-300/90">Base</p>
+                  <p class="text-xs text-white font-semibold mt-1">Açaí bien frío</p>
+                </div>
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                  <p class="text-[11px] text-slate-300/90">Toppings</p>
+                  <p class="text-xs text-white font-semibold mt-1">Granola + Fruta</p>
+                </div>
+                <div class="col-span-2 rounded-2xl bg-gradient-to-r from-primary-500/20 to-fuchsia-500/15 border border-white/10 p-4">
+                  <p class="text-[11px] text-slate-200/90">Recomendación</p>
+                  <p class="text-sm text-white font-semibold mt-1">Tradicional · Chocolate · Oreo</p>
+                  <p class="text-[11px] text-slate-300/90 mt-1">Pedilo y lo armamos como te guste.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENÚ / PRODUCTOS -->
+  <main class="relative max-w-6xl mx-auto px-4 sm:px-6 pb-24 space-y-20">
+    <section id="menu" class="space-y-6">
+      <div data-aos="fade-up" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">
+            Menú completo
+          </h2>
+          <p class="text-sm text-slate-300/90 max-w-xl">
+            Todos los productos y precios del local, organizados por categoría.
+          </p>
+        </div>
+        <p class="text-xs text-slate-400/90">
+          Precios en guaraníes (Gs.)
+        </p>
+      </div>
+
+      <!-- AÇAÍ -->
+      <div class="space-y-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl font-semibold text-white">Açaí</h3>
+          <span class="text-[11px] text-slate-300/90">Servite, pesa y pagás por gramos</span>
+        </div>
+
+        <div class="grid gap-5 lg:grid-cols-3">
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5">
+            <h4 class="text-sm font-semibold text-white">Açaí Helado (por peso)</h4>
+            <p class="text-xs text-slate-300/90 mt-1">Variedad de sabores</p>
+            <ul class="mt-3 space-y-2 text-xs text-slate-200/90">
+              <li class="flex justify-between gap-3"><span>1.000gr</span><span class="font-semibold text-white">65.000 GS</span></li>
+              <li class="flex justify-between gap-3"><span>500gr</span><span class="font-semibold text-white">32.500 GS</span></li>
+              <li class="flex justify-between gap-3"><span>250gr</span><span class="font-semibold text-white">16.500 GS</span></li>
+            </ul>
+          </article>
+
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5">
+            <h4 class="text-sm font-semibold text-white">Açaí (por tazas)</h4>
+            <p class="text-xs text-slate-300/90 mt-1">Tamaños</p>
+            <ul class="mt-3 space-y-2 text-xs text-slate-200/90">
+              <li class="flex justify-between gap-3"><span>XL · 500gr</span><span class="font-semibold text-white">32.500 GS</span></li>
+              <li class="flex justify-between gap-3"><span>G · 400gr</span><span class="font-semibold text-white">26.000 GS</span></li>
+              <li class="flex justify-between gap-3"><span>M · 300gr</span><span class="font-semibold text-white">19.500 GS</span></li>
+              <li class="flex justify-between gap-3"><span>P · 200gr</span><span class="font-semibold text-white">13.000 GS</span></li>
+            </ul>
+          </article>
+
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5">
+            <h4 class="text-sm font-semibold text-white">Toppings</h4>
+            <p class="text-xs text-slate-300/90 mt-1">Costo por agregado</p>
+            <div class="mt-3 rounded-2xl bg-white/5 p-3 border border-white/5">
+              <p class="text-xs text-slate-200/90"><span class="font-semibold text-white">5.000 GS</span> c/u</p>
+              <p class="text-[11px] text-slate-300/90 mt-1">Granola, banana, kiwi, dulce de leche, leche en polvo, leche condensada, salsa de chocolate, nutella, barra de chocolate, oreo, rocklets</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5">
+            <h4 class="text-sm font-semibold text-white">Sabores y combinaciones armadas</h4>
+            <ul class="mt-3 space-y-2 text-xs text-slate-200/90">
+              <li><span class="font-semibold text-white">Tradicional:</span> leche condensada, leche en polvo, granola, banana, kiwi</li>
+              <li><span class="font-semibold text-white">Chocolate:</span> salsa de chocolate, leche en polvo, rocklets, granola, banana, barra de chocolate</li>
+              <li><span class="font-semibold text-white">Con Helado:</span> leche condensada, leche en polvo, granola, banana, kiwi, helado a elección</li>
+              <li><span class="font-semibold text-white">Frutas:</span> banana, kiwi</li>
+              <li><span class="font-semibold text-white">Chantilly:</span> chantilly, leche en polvo, granola, banana, toques de dulce de leche</li>
+              <li><span class="font-semibold text-white">Dulce de leche:</span> dulce de leche, leche en polvo, granola, banana</li>
+              <li><span class="font-semibold text-white">Dulce de leche Oreo:</span> dulce de leche, leche en polvo, granola, banana, oreo</li>
+              <li><span class="font-semibold text-white">Oreo:</span> leche condensada, leche en polvo, granola, banana, oreo</li>
+              <li><span class="font-semibold text-white">Leches:</span> leche condensada, leche en polvo</li>
+            </ul>
+          </article>
+
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5">
+            <h4 class="text-sm font-semibold text-white">Pedido rápido</h4>
+            <p class="text-xs text-slate-300/90 mt-2">Decinos tu tamaño y tus toppings. Te respondemos rápido.</p>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                <p class="text-[11px] text-slate-300/90">Tamaño</p>
+                <p class="text-xs text-white font-semibold mt-1">XL / G / M / P</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                <p class="text-[11px] text-slate-300/90">Agregados</p>
+                <p class="text-xs text-white font-semibold mt-1">+ 5.000 GS</p>
+              </div>
+            </div>
+            <a
+              href="https://wa.me/595981370008?text=Hola%20Schatz%2C%20quiero%20hacer%20un%20pedido%20de%20a%C3%A7a%C3%AD.%20Tama%C3%B1o%3A%20%5BXL%2FG%2FM%2FP%5D%20%7C%20Toppings%3A%20%5B...%5D"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex w-full items-center justify-between rounded-2xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-400 transition-colors"
+            >
+              <span>Armar pedido por WhatsApp</span>
+              <span>↗</span>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <!-- HELADOS -->
+      <div class="space-y-4 pt-6" data-aos="fade-up">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl font-semibold text-white">Helados</h3>
+          <span class="text-[11px] text-slate-300/90">Bochas</span>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 text-center">
+            <p class="text-sm font-semibold text-white">3 bochas</p>
+            <p class="text-lg font-semibold text-white mt-1">15.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 text-center">
+            <p class="text-sm font-semibold text-white">2 bochas</p>
+            <p class="text-lg font-semibold text-white mt-1">12.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 text-center">
+            <p class="text-sm font-semibold text-white">1 bocha</p>
+            <p class="text-lg font-semibold text-white mt-1">8.000 GS</p>
+          </article>
+        </div>
+        <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5">
+          <p class="text-xs text-slate-300/90">Sabores: Americana, Banana Split, Chocolate, Chocolate Blanco, Coco, Dulce de Leche, Granizado, Flan, Frutilla, Frutos del Bosque, Mburucuyá, Menta Granizada, Oreo, Pavé, Piña, Pistacho, Portuguesa, Tramontana, Vainilla</p>
+        </article>
+      </div>
+
+      <!-- CAFÉ -->
+      <div class="space-y-4 pt-6" data-aos="fade-up">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl font-semibold text-white">Café</h3>
+          <span class="text-[11px] text-slate-300/90">Clásicos y especiales</span>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Espresso</p>
+              <p class="text-[11px] text-slate-300/90">Café intenso 30ml</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">7.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Doble Espresso</p>
+              <p class="text-[11px] text-slate-300/90">Café intenso 60ml</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">10.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Americano</p>
+              <p class="text-[11px] text-slate-300/90">Espresso con agua</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">7.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Latte</p>
+              <p class="text-[11px] text-slate-300/90">Espresso con leche texturizada</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">12.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Espresso Frío</p>
+              <p class="text-[11px] text-slate-300/90">Espresso con agua o leche y hielo</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">12.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Cappuccino</p>
+              <p class="text-[11px] text-slate-300/90">Espresso con leche, espuma y canela</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">15.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Caramel Macchiato</p>
+              <p class="text-[11px] text-slate-300/90">Espresso con leche y salsa de caramelo</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">15.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Mocca</p>
+              <p class="text-[11px] text-slate-300/90">Espresso con leche y salsa de chocolate</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">20.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Affogato</p>
+              <p class="text-[11px] text-slate-300/90">Espresso con helado</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">20.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4 md:col-span-2">
+            <div>
+              <p class="text-sm font-semibold text-white">Nutella</p>
+              <p class="text-[11px] text-slate-300/90">Espresso con leche, nutella y chantilly</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">25.000 GS</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- POSTRES -->
+      <div class="space-y-4 pt-6" data-aos="fade-up">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl font-semibold text-white">Postres</h3>
+          <span class="text-[11px] text-slate-300/90">Dulces</span>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5">
+            <p class="text-sm font-semibold text-white">Milkshake</p>
+            <ul class="mt-3 space-y-2 text-xs text-slate-200/90">
+              <li class="flex justify-between gap-3"><span>XL · 500gr</span><span class="font-semibold text-white">25.000 GS</span></li>
+              <li class="flex justify-between gap-3"><span>G · 400gr</span><span class="font-semibold text-white">20.000 GS</span></li>
+              <li class="flex justify-between gap-3"><span>M · 300gr</span><span class="font-semibold text-white">15.000 GS</span></li>
+            </ul>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Banana Split</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">20.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Brownie con Helado</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">15.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Waffle con Helado</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">15.000 GS</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- ACOMPAÑAMIENTOS -->
+      <div class="space-y-4 pt-6" data-aos="fade-up">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl font-semibold text-white">Acompañamientos</h3>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Mixto</p>
+              <p class="text-[11px] text-slate-300/90">Pan, jamón, queso</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">7.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold text-white">Mixto Napolitano</p>
+              <p class="text-[11px] text-slate-300/90">Pan, jamón, queso, tomate, orégano</p>
+            </div>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">10.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 md:col-span-2">
+            <p class="text-sm font-semibold text-white">Croissant</p>
+            <div class="mt-3 grid gap-2 sm:grid-cols-2 text-xs text-slate-200/90">
+              <div class="flex justify-between gap-3 rounded-2xl bg-white/5 p-3 border border-white/5">
+                <span>Dulce de leche / crema / guayaba</span>
+                <span class="font-semibold text-white whitespace-nowrap">12.000 GS</span>
+              </div>
+              <div class="flex justify-between gap-3 rounded-2xl bg-white/5 p-3 border border-white/5">
+                <span>Jamón y queso / nutella</span>
+                <span class="font-semibold text-white whitespace-nowrap">15.000 GS</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- JUGOS -->
+      <div class="space-y-4 pt-6" data-aos="fade-up">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl font-semibold text-white">Jugos</h3>
+          <span class="text-[11px] text-slate-300/90">Sabores: Banana, Piña, Naranja, Durazno</span>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-center justify-between gap-4">
+            <p class="text-sm font-semibold text-white">Vaso</p>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">12.000 GS</p>
+          </article>
+          <article class="rounded-3xl bg-slate-950/70 border border-white/5 shadow-card p-5 flex items-center justify-between gap-4">
+            <p class="text-sm font-semibold text-white">Jarra</p>
+            <p class="text-sm font-semibold text-white whitespace-nowrap">25.000 GS</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUÉ ELEGIRNOS -->
+    <section id="beneficios" class="space-y-6">
+      <div data-aos="fade-up">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">
+          ¿Por qué elegir Schatz?
+        </h2>
+        <p class="text-sm text-slate-300/90 max-w-xl">
+          Cuidamos los detalles para que cada pedido se sienta como un pequeño
+          premio en tu día.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-4" data-aos="fade-up" data-aos-delay="60">
+        <div class="rounded-3xl bg-slate-950/70 border border-white/5 p-4 flex flex-col gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-primary-500/20 text-primary-200 text-lg">🍇</span>
+          <h3 class="text-sm font-semibold text-white">Ingredientes reales</h3>
+          <p class="text-xs text-slate-300/90">
+            Frutas frescas y toppings seleccionados. Sin trucos raros.
+          </p>
+        </div>
+        <div class="rounded-3xl bg-slate-950/70 border border-white/5 p-4 flex flex-col gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-primary-500/20 text-primary-200 text-lg">⚡</span>
+          <h3 class="text-sm font-semibold text-white">Rápido y simple</h3>
+          <p class="text-xs text-slate-300/90">
+            Pedís por WhatsApp, confirmás y solo pasás a retirar.
+          </p>
+        </div>
+        <div class="rounded-3xl bg-slate-950/70 border border-white/5 p-4 flex flex-col gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-primary-500/20 text-primary-200 text-lg">🤝</span>
+          <h3 class="text-sm font-semibold text-white">Atención cercana</h3>
+          <p class="text-xs text-slate-300/90">
+            Respondemos mensajes rápido y te ayudamos a elegir.
+          </p>
+        </div>
+        <div class="rounded-3xl bg-slate-950/70 border border-white/5 p-4 flex flex-col gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-primary-500/20 text-primary-200 text-lg">📍</span>
+          <h3 class="text-sm font-semibold text-white">Ubicación cómoda</h3>
+          <p class="text-xs text-slate-300/90">
+            Encarnación, zona céntrica. Fácil de llegar y estacionar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="space-y-6">
+      <div data-aos="fade-up">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">
+          Lo que dicen nuestros clientes
+        </h2>
+        <p class="text-sm text-slate-300/90 max-w-xl">
+          Testimonios reales y de ejemplo que muestran el tipo de experiencia
+          que queremos que tengas en Schatz.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-3" data-aos="fade-up" data-aos-delay="50">
+        <article class="rounded-3xl bg-slate-950/80 border border-white/5 p-5 flex flex-col gap-3">
+          <p class="text-xs text-slate-100/90">
+            “El mejor açaí que probé en Encarnación. Siempre fresco, con mucha fruta
+            y la atención por WhatsApp es súper amable.”
+          </p>
+          <div class="text-[11px] text-slate-300/90">
+            <p class="font-semibold text-white">María G.</p>
+            <p>Cliente frecuente</p>
+          </div>
+        </article>
+
+        <article class="rounded-3xl bg-slate-950/80 border border-white/5 p-5 flex flex-col gap-3">
+          <p class="text-xs text-slate-100/90">
+            “Ideal para pasar después del gimnasio. Pido mi bowl, llego y ya está
+            listo. Rápido y muy rico.”
+          </p>
+          <div class="text-[11px] text-slate-300/90">
+            <p class="font-semibold text-white">Luis A.</p>
+            <p>Fan de los bowls XL</p>
+          </div>
+        </article>
+
+        <article class="rounded-3xl bg-slate-950/80 border border-white/5 p-5 flex flex-col gap-3">
+          <p class="text-xs text-slate-100/90">
+            “Los milkshakes son una locura y el café está a nivel cafetería de
+            especialidad. Súper recomendado.”
+          </p>
+          <div class="text-[11px] text-slate-300/90">
+            <p class="font-semibold text-white">Carla R.</p>
+            <p>Amante del café</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="space-y-6">
+      <div data-aos="fade-up">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">
+          Contáctanos
+        </h2>
+        <p class="text-sm text-slate-300/90 max-w-xl">
+          Escribinos por WhatsApp, mirá la ubicación en Google Maps o seguinos en
+          Instagram para ver novedades y promos.
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr),minmax(0,1fr)] items-start">
+        <!-- Datos -->
+        <div class="space-y-4" data-aos="fade-right">
+          <div class="rounded-3xl bg-slate-950/80 border border-white/5 p-5 space-y-3">
+            <div class="flex items-start gap-3 text-xs text-slate-200/90">
+              <span class="mt-0.5 text-primary-200">📍</span>
+              <div>
+                <p class="font-semibold text-white text-sm">Dirección</p>
+                <p>Encarnación 070117 — Zona céntrica</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 text-xs text-slate-200/90">
+              <span class="mt-0.5 text-primary-200">⏰</span>
+              <div>
+                <p class="font-semibold text-white text-sm">Horarios</p>
+                <p>Martes a Domingo: 12:00 a 00:00</p>
+                <p>Lunes cerrado</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 text-xs text-slate-200/90">
+              <span class="mt-0.5 text-primary-200">📱</span>
+              <div>
+                <p class="font-semibold text-white text-sm">WhatsApp</p>
+                <p>+595 981 370 008</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 text-xs">
+            
+
+            <a
+              href="https://www.google.com/maps/place/Schatz+A%C3%A7ai+-+Caf%C3%A9/@-27.3298905,-55.8668028,17z/data=!4m6!3m5!1s0x945795001fca1abb:0x5a03600e54ec57a8!8m2!3d-27.3298984!4d-55.8669048!16s%2Fg%2F11ytbw963b?authuser=0&entry=ttu&g_ep=EgoyMDI2MDMxNS4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-4 py-2 font-medium text-white hover:bg-white/5 transition-colors"
+            >
+              Ver ubicación en Google Maps
+            </a>
+
+            <a
+              href="https://www.instagram.com/schatzencar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-primary-500/40 bg-primary-500/10 px-4 py-2 font-medium text-primary-100 hover:bg-primary-500/20 transition-colors"
+            >
+              Ver Instagram
+            </a>
+          </div>
+
+          <!-- Mapa debajo del botón de ubicación -->
+          <div class="rounded-3xl overflow-hidden border border-white/10 bg-slate-950/90 shadow-card" data-aos="fade-up">
+            <div class="h-64 sm:h-72 w-full">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3540.08!2d-55.8669048!3d-27.3298984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945795001fca1abb%3A0x5a03600e54ec57a8!2sSchatz%20A%C3%A7a%C3%AD%20-%20Caf%C3%A9!5e0!3m2!1ses!2spy!4v1710691200"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Ubicación Schatz Açaí - Café"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: imagen reutilizable (branding) -->
+        <div data-aos="fade-left" class="rounded-3xl overflow-hidden border border-white/10 bg-slate-950/90 shadow-card">
+          <div class="h-64 sm:h-72 w-full overflow-hidden relative">
+            <img
+              src="assets/logo.png"
+              alt="Schatz Açaí - Café"
+              class="h-full w-full object-contain p-10 opacity-90"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 text-[11px] text-slate-100/90">
+              <p class="font-semibold text-white">Schatz Açaí - Café</p>
+              <p>Pedidos por WhatsApp · Ubicación en Encarnación</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL (nuevo, no rompe estructura ni datos) -->
+    <section class="relative overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-10 premium-card" data-aos="fade-up">
+      <div class="absolute -top-20 -right-28 h-72 w-72 rounded-full bg-primary-500/20 blur-3xl"></div>
+      <div class="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-fuchsia-500/15 blur-3xl"></div>
+      <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-wide text-slate-300/90">Pedido rápido</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white mt-2">
+            ¿Listo para pedir tu açaí ahora?
+          </h2>
+          <p class="text-sm text-slate-200/85 mt-2 max-w-xl">
+            Escribinos y armamos tu combinación en minutos.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/595981370008?text=Hola%20Schatz%2C%20quiero%20hacer%20un%20pedido%20por%20favor."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-7 py-4 text-base font-semibold text-white hover:bg-emerald-400 transition-colors hover:-translate-y-0.5 active:translate-y-0"
+          style="box-shadow: 0 18px 50px rgba(16,185,129,0.35), 0 10px 25px rgba(0,0,0,0.25);"
+        >
+          Pedir por WhatsApp
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-black/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400/90">
+      <p>© <span id="year"></span> Schatz Açaí - Café. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 600,
+      offset: 80,
+      once: true,
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- BOTÓN WHATSAPP FLOTANTE (restaurado) -->
+  <button
+    type="button"
+    onclick="window.open('https://wa.me/595981370008?text=Hola%20Schatz%2C%20quiero%20hacer%20un%20pedido.', '_blank')"
+    class="whatsapp-floating fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xl hover:bg-emerald-400 transition transform hover:-translate-y-0.5 active:translate-y-0"
+  >
+    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/10">
+      💬
+    </span>
+    <span class="hidden sm:inline">¿Hacemos tu pedido?</span>
+  </button>
+</body>
+</html>
